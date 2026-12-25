@@ -22,3 +22,5 @@ jobs:
           python-version: '3.12'
       - name: bound_numbers.py, constants, examples and table, with controls
         run: ./run_and_check.sh python3 bound_numbers.py
+      - name: massive.py, fields with a mass, constants, exact examples and controls
+        run: ./run_and_check.sh python3 massive.py
