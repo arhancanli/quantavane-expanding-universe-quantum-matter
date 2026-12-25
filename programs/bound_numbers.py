@@ -1,7 +1,7 @@
 """Numbers of the paper "How fast can a nonsingular universe with quantum fields expand?"
 Plain Python, no packages. Parts: W window, P moving windows, E expansion of the modes, L lattices and lower bounds,
 F the two flat universes, C the closed universe, T the table, D free fields with the numbers of components of the Standard Model,
-R the radiation universe.
+M the same with masses, R the radiation universe.
 A line "control" is a wrong number or formula that has to be rejected. No step of a proof rests on this program.
 """
 from fractions import Fraction as Fr
@@ -205,6 +205,29 @@ def window_sm(weyl, H2, share=.1):
     return r
 r6, r7 = window_sm(45, .315 * H0 ** 2), window_sm(48, .315 * H0 ** 2); Rc = r6 / sqrt(.02); TF = sqrt(1 / (6 * Rc) / hubble(1., 106.75))
 check('D5', near(r6, 7.2e-4, .01) and near(r7, 7.3e-4, .01) and near(Rc, 5.1e-3, .01) and near(TF, 68, .01), 'one tenth of H^2 - Lambda/3 today: r = %.3g m (%.3g m with 48 Weyl fields), R_c = %.3g m, T = %.3g GeV' % (r6, r7, Rc, TF))
+
+# ---------- M: Corollary D4. Free fields with masses: 1 scalar field, 3 massive vector fields, 9 fields like light, 21 (24) Dirac fields and 3 (0) Majorana fields
+# eps = 0.02, c_3 = c_4 = 0, r = 1 mm. Scalar 1 + .09 (Theorem 10), vector 3 + .36, light 1.025, Dirac 1.211 + .027 + .0026 L_j ----------
+def massive(dirac=22.5, q=1., vector=3., dvec=.36, kappa=1.211, r=1e-3, share=0.):   # share = 1 gives small curvature
+    e = 1 - share; light = 1 + e * (.024 + .0181 * .02 ** 2 * abs(log(r / sqrt(2) / lP)))
+    return (q + e * .09) + 3 * (vector * q + e * dvec) + 18 * light + 4 / 3 * dirac * (kappa + e * .027)
+mev = lambda M, r: M * r / hc                      # M r for M in GeV, r in m
+check('M1', mev(5.11e-4, 1e-3) > 2 and mev(80.37, 1e-3) > 4e14 and near(2 * hc / 1e-3 * 1e9, 3.95e-4, .01), '2/r = %.3g eV for r = 1 mm; M r = %.3g for the W, %.3g for the electron' % (2 * hc / 1e-3 * 1e9, mev(80.37, 1e-3), mev(5.11e-4, 1e-3)))
+qw = 39.8 / mev(80.37, 1e-3)
+for k, (args, bound) in enumerate(((dict(), 1786), (dict(q=qw), 1518), (dict(dirac=24.), 1852), (dict(dirac=24., q=qw), 1584), (dict(share=1.), 1721))):
+    check('M%d' % (k + 2), bound - 2 <= B0 * massive(**args) <= bound, 'free fields with masses: %.1f <= %d' % (B0 * massive(**args), bound))
+check('M7', B0 * 2 / 3 * .0026 <= .047 and B0 * 4 / 3 * .0026 <= .093 and 1.024 + .0181 * .02 ** 2 * abs(log(1e-3 / sqrt(2) / lP)) <= 1.025, 'neutrinos: factor %.4f of each logarithm for Majorana fields, %.4f for Dirac fields' % (B0 * 2 / 3 * .0026, B0 * 4 / 3 * .0026))
+nu = 3 * log(2 * hc / 1e-3 / 1e-19); check('M8', 1788 < 1786 + .047 * nu <= 1789, 'three neutrino masses of 1e-10 eV: 1786 + %.2f' % (.047 * nu))
+check('M9', near(massive(share=1., kappa=1.), 58, 1e-12), 'with kappa = 1 the weights at small curvature add up to 58, as without masses')
+def allowed(value, args): return value - 2 <= B0 * massive(**args) <= value
+control('M10', allowed(1786, dict(vector=2.)), 'a massive vector field counted like light, without the longitudinal mode')
+control('M11', allowed(1786, dict(dvec=0.)), 'the massive vector fields without the correction .36')
+control('M12', allowed(1786, dict(kappa=1.)), 'Dirac fields with a mass counted with kappa = 1')
+control('M13', allowed(1786, dict(dirac=24.)), '24 Dirac fields')
+rm = (B0 * massive() * lP ** 2 / (.05 * .315 * H0 ** 2)) ** .25; Rm = rm / sqrt(.02); TM = sqrt(1 / (6 * Rm) / hubble(1., 106.75))
+hk = sqrt(.5 * .685 + .05 * .315); tm = arcoth(sqrt(.5) / hk) / (sqrt(.5) * hk) / H0 / c / yr
+check('M14', near(rm, 8.6e-4, .01) and near(Rm, 6.1e-3, .01) and near(TM, 62, .01) and near(tm, 4.3e10, .01), 'row 7: r = %.3g m, R_c = %.3g m, T = %.3g GeV, %.3g years' % (rm, Rm, TM, tm))
+control('M15', near(arcoth(1 / sqrt(.685 + .05 * .315)) / sqrt(.685 + .05 * .315) / H0 / c / yr, 4.3e10, .01), 'the length without the share of the mass term')
 
 # ---------- R: radiation universe a^2 = t, x = 1/(2t), K = 9/t^2, window r = 0.1212 t, units (GN)^(1/2) = 1 ----------
 f = .1212
