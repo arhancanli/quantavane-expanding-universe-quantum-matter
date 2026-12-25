@@ -1,6 +1,7 @@
 """Numbers of the paper "How fast can a nonsingular universe with quantum fields expand?"
 Plain Python, no packages. Parts: W window, P moving windows, E expansion of the modes, L lattices and lower bounds,
-F the two flat universes, C the closed universe, T the table, R the radiation universe.
+F the two flat universes, C the closed universe, T the table, D free fields with the numbers of components of the Standard Model,
+R the radiation universe.
 A line "control" is a wrong number or formula that has to be rejected. No step of a proof rests on this program.
 """
 from fractions import Fraction as Fr
@@ -185,6 +186,25 @@ check('T4', near(half, 5.3e-4, .02) and near(arcoth(H0 / hh) / hh / c / yr, 2.5e
 ra = r
 for _ in range(60): ra = (B0 * one_plus_delta(ra) * lP ** 2 / (.685 * H0 ** 2)) ** .25
 check('T5', near(ra, 1.4e-4, .05), 'the quantum term equals the observed Lambda/3 for r = %.2g m' % ra)
+
+# ---------- D: Corollary D2. Free fields without mass: 4 scalar fields, 12 vector fields (weight 2 each), 45 or 48 Weyl fields (weight 2/3 each)
+# eps = 0.02, c_3 = c_4 = 0, l_0 = l_P. delta: scalar .01 + .35 eps^2 log, light .024 + .0181 eps^2 log, Dirac .023 + .0026 L_D ----------
+def weights(weyl, r, light=2., spinor=2 / 3, flog=.0181):   # sum of the weights at small curvature, and the bound for eps = 0.02
+    l = abs(log(r / sqrt(2) / lP)); LD = abs(log(r / sqrt(2) / lP) - .5772157) + 1 / pi; e2 = .02 ** 2
+    small = 4 + 12 * light + weyl * spinor
+    return small, 4 * (1.01 + .35 * e2 * l) + 12 * light * (1.024 + flog * e2 * l) + weyl * spinor * (1.023 + .0026 * LD)
+for k, (weyl, flat, bound) in enumerate(((45, 1551, 1740), (48, 1604, 1805))):
+    s0, s1 = weights(weyl, 1e-3)
+    check('D%d' % (k + 1), abs(B0 * s0 - flat) < .5 and B0 * s1 <= bound, 'free fields, %d of them Weyl fields: %.1f at small curvature, at most %.1f for r^2 K <= 0.02, r = 1 mm' % (weyl, B0 * s0, B0 * s1))
+control('D3', abs(B0 * weights(45, 1e-3, spinor=1.)[0] - 1551) < .5, 'a Weyl field counted like a scalar field')
+control('D4', abs(B0 * weights(45, 1e-3, light=1.)[0] - 1551) < .5, 'a vector field counted like one scalar field')
+control('D6', B0 * weights(45, 1e-3, flog=.35)[1] <= 1740 or B0 * weights(48, 1e-3, flog=.35)[1] <= 1805, 'the factor .35 of scalar fields in the place of .0181 for light')
+def window_sm(weyl, H2, share=.1):
+    r = 1e-4
+    for _ in range(60): r = (B0 * weights(weyl, r)[1] * lP ** 2 / (share * H2)) ** .25
+    return r
+r6, r7 = window_sm(45, .315 * H0 ** 2), window_sm(48, .315 * H0 ** 2); Rc = r6 / sqrt(.02); TF = sqrt(1 / (6 * Rc) / hubble(1., 106.75))
+check('D5', near(r6, 7.2e-4, .01) and near(r7, 7.3e-4, .01) and near(Rc, 5.1e-3, .01) and near(TF, 68, .01), 'one tenth of H^2 - Lambda/3 today: r = %.3g m (%.3g m with 48 Weyl fields), R_c = %.3g m, T = %.3g GeV' % (r6, r7, Rc, TF))
 
 # ---------- R: radiation universe a^2 = t, x = 1/(2t), K = 9/t^2, window r = 0.1212 t, units (GN)^(1/2) = 1 ----------
 f = .1212

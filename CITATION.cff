@@ -7,7 +7,7 @@ authors:
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-25
-version: "2.0"
+version: "3.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-expanding-universe-quantum-matter"
 preferred-citation:
@@ -72,3 +72,12 @@ references:
         given-names: Arhan
     year: 2026
     url: "https://github.com/arhancanli/quantavane-semiclassical-singularities"
+  - type: article
+    title: "A strong energy inequality for free Dirac fields of any mass"
+    authors:
+      - family-names: Canli
+        given-names: Arhan
+        affiliation: Quantavane
+    year: 2026
+    version: "1.0"
+    url: "https://github.com/arhancanli/quantavane-strong-energy-dirac"
