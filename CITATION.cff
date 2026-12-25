@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this paper or the program, please cite them as below. Singularity theorems from averaged energy conditions are due to C. J. Fewster and E.-A. Kontou, arXiv:1907.13604 and arXiv:2108.12668."
+message: "If you use this paper or the program, please cite them as below. Singularity theorems from averaged energy conditions are due to C. J. Fewster and E.-A. Kontou, arXiv:1907.13604 and arXiv:2108.12668, and so are the first strong energy inequalities for massive scalar fields, arXiv:1809.05047."
 title: "How fast can a nonsingular universe with quantum fields expand?"
 authors:
   - family-names: Canli
@@ -7,7 +7,7 @@ authors:
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-25
-version: "1.0"
+version: "2.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-expanding-universe-quantum-matter"
 preferred-citation:
@@ -20,6 +20,15 @@ preferred-citation:
   year: 2026
   url: "https://github.com/arhancanli/quantavane-expanding-universe-quantum-matter"
 references:
+  - type: article
+    title: "Quantum strong energy inequalities"
+    authors:
+      - family-names: Fewster
+        given-names: Christopher J.
+      - family-names: Kontou
+        given-names: Eleni-Alexandra
+    year: 2019
+    url: "https://arxiv.org/abs/1809.05047"
   - type: article
     title: "A new derivation of singularity theorems with weakened energy hypotheses"
     authors:
