@@ -1,6 +1,6 @@
 # How fast can a nonsingular universe with quantum fields expand?
 
-**Arhan Canli** (Quantavane). Preprint, 25 December 2026, version 3.0: `paper/main.tex`, `paper/main.pdf`. Not peer reviewed. Version 1.0 treated massless fields only; version 2.0 added scalar fields with a mass and classical fields with a potential; version 3.0 adds free Dirac fields of any mass. The new statements have the numbers D1 and D2, so the numbers of the older ones have not changed.
+**Arhan Canli** (Quantavane). Preprint, 25 December 2026, version 4.0: `paper/main.tex`, `paper/main.pdf`. Not peer reviewed. Version 1.0 treated massless fields only; version 2.0 added scalar fields with a mass and classical fields with a potential; version 3.0 added free Dirac fields of any mass; version 4.0 adds free massive vector fields. The statements added in these two versions have the numbers D1 to D4, so the numbers of the older ones have not changed.
 
 ## The question
 Follow freely falling observers in an expanding universe into the past. If gravity is always attractive, their worldlines cross or end after a finite time (Hawking's theorem). A cosmological constant Λ and the negative energy of quantum fields can prevent this. How fast may such a universe expand, if it has no singularity?
@@ -17,10 +17,10 @@ Follow freely falling observers in an expanding universe into the past. If gravi
 
 ## Hypotheses, all of them
 1. A globally hyperbolic solution of the semiclassical Einstein equation with Λ ≥ 0.
-2. Quantum fields: free; N massless ones (minimally coupled scalar fields and light, one Maxwell field counts as N = 2), in Theorems 10 to 12 also minimally coupled scalar fields of any masses, and in Theorem D1 also Dirac fields of any masses; any Hadamard state.
+2. Quantum fields: free; N massless ones (minimally coupled scalar fields and light, one Maxwell field counts as N = 2), in Theorems 10 to 12 also minimally coupled scalar fields of any masses, in Theorem D1 also Dirac fields of any masses, and in Theorem D3 also massive vector fields; any Hadamard state.
 3. All other matter obeys the strong energy condition. (Corollary 13 admits a classical scalar field with a potential.)
 4. A family of freely falling observers without rotation, whose worldlines do not cross.
-5. The metric is regular on the time scale r along the worldline: the curvature and its first five derivatives are bounded in units of the curvature radius 2.6 r, and no light returns to the observer within the time r. (With light: eight derivatives, 3.5 r. With massive scalar fields: six derivatives, 4.1 r. With Dirac fields: seven derivatives, 4.1 r.)
+5. The metric is regular on the time scale r along the worldline: the curvature and its first five derivatives are bounded in units of the curvature radius 2.6 r, and no light returns to the observer within the time r. (With light: eight derivatives, 3.5 r. With massive scalar fields: six derivatives, 4.1 r. With Dirac fields: seven derivatives, 4.1 r. With massive vector fields: ten derivatives, 4.1 r.)
 
 ## What this paper proves
 1. **Theorem 3.** If the worldline has no end in the past and is not crossed by its neighbours, the expansion rate, averaged over a time r, satisfies, where it is positive,
@@ -34,10 +34,13 @@ Follow freely falling observers in an expanding universe into the past. If gravi
 7. **Theorem 12** (new). Without a bound on ⟨φ²⟩: in a universe with flat or open sections a nonsingular regular past above the threshold needs a time in which the mass terms make up more than a given share of the density, while the universe is still expanding. For a flat universe with today's rate and Λ and one field with a mass: if this share, averaged over the past, never was above one half, then the past is shorter than 43 billion years, or the metric was not regular on a scale r of 0.25 to 0.38 mm. That the share was limited is a hypothesis. For a true gas of particles Hawking's theorem already gives a better number, 21 billion years.
 8. **Corollary 13** (new). A classical scalar field with a potential V ≤ V₀ adds 8πGV₀/3 to the bound, and this is exact: de Sitter space on a plateau reaches it, and a bouncing closed universe with V = m²φ²/2 comes as close as one likes.
 9. **Theorem D1** (new in version 3.0). A free Dirac field adds a term of the order G/r⁴ and no term that depends on the state, whatever its mass: in the bracket of Theorem 11 it counts 4/3 (without a mass) to 1.62 (with a mass) at small curvature, plus explicit corrections. So in these theorems it cannot act like the potential of a scalar field.
-10. **Corollary D2** (new in version 3.0). For **free fields only**, with the numbers of components of the Standard Model (4 scalar, 12 vector, 45 Weyl fields), all without mass and without any interaction, the bound is H² ≤ Λ/3 + 1551 G/r⁴ at small curvature, and 1740 in the place of 1551 for a curvature radius of at least 7.1 r and r = 1 mm. With right-handed neutrinos the numbers are 1604 and 1805. This is not a statement on the Standard Model: there are no interactions in it, and in curved spacetime massive vector fields such as the W and Z are not covered.
+10. **Corollary D2** (new in version 3.0). For **free fields only**, with the numbers of components of the Standard Model (4 scalar, 12 vector, 45 Weyl fields), all without mass and without any interaction, the bound is H² ≤ Λ/3 + 1551 G/r⁴ at small curvature, and 1740 in the place of 1551 for a curvature radius of at least 7.1 r and r = 1 mm. With right-handed neutrinos the numbers are 1604 and 1805. This is not a statement on the Standard Model: there are no interactions in it.
+11. **Theorem D3** (new in version 4.0). A free massive vector field adds a term of the order G/r⁴ and no term that depends on the state, whatever its mass: in the bracket of Theorem 11 it counts 3 at small curvature, plus an explicit correction. The inequality for these fields is in our preprint on [Dirac and vector fields](https://github.com/arhancanli/quantavane-strong-energy-dirac).
+12. **Corollary D4** (new in version 4.0). For **free fields only**, with the numbers of components and with the masses of the Standard Model (one scalar field with the mass of the Higgs particle, W, Z, photon, gluons, quarks, charged leptons, neutrinos of any mass), without any interaction, with the two free constants of each stress tensor set to zero, r = 1 mm and a curvature radius of at least 7.1 r:
+   **H² ≤ Λ/3 + (1786 + ε) G/r⁴ + (4πG/3) m_H²⟨φ²⟩_max**, where ε is at most 0.047 times a sum of three logarithms of the neutrino masses (about 2 for masses of 10⁻¹⁰ eV). With the special window of the paper 1786 can be replaced by 1518; with right-handed neutrinos the numbers are 1852 and 1584, and 0.047 becomes 0.093. The last term belongs to the scalar field alone, and no bound for it is derived. The W and Z add nothing to it. This, too, is not a statement on the Standard Model.
 
 ## The size of the effect
-One scalar field (in the last row the free fields of Corollary D2); r is chosen so that the quantum term is one tenth of H² − Λ/3.
+One scalar field (in the last two rows the free fields of Corollaries D2 and D4); r is chosen so that the quantum term is one tenth of H² − Λ/3 (in the last row one twentieth).
 
 | Start | window r | curvature radius | past no longer than | what it means |
 |---|---|---|---|---|
@@ -47,23 +50,25 @@ One scalar field (in the last row the free fields of Corollary D2); r is chosen 
 | 100 GeV | 2.3 × 10⁻¹⁸ m | 5.9 × 10⁻¹⁸ m | 5 × 10⁻¹¹ s | the same, and an extrapolation |
 | dust star of one solar mass at its horizon | 1.0 fm | 2.7 fm | 10 microseconds (future) | real matter at this density is not dust |
 | today, with the free fields of Corollary D2 | 0.72 mm | 5.1 mm | 21.5 billion years | as in the first row; all fields without mass and without interactions |
+| today, with the free fields with masses of Corollary D4 (Theorem 12) | 0.86 mm | 6.1 mm | 43 billion years | as in the first row, with a third possibility: that the mass term of the scalar field made up more than one half of the density; no interactions |
 
 ## What it does not prove
 - It does not show that our universe began with a singularity. The theorem is an alternative, and the regularity is an assumption. Where it fails nothing bad has to happen.
 - It says nothing against inflation, also not against inflation without a beginning. The height of the potential limits the rate, not the duration.
-- Interactions are not treated: no gauge or Yukawa couplings, no quantised field with a potential, no quantised metric. So nothing is shown for the Standard Model; Corollary D2 counts free fields without mass. Massive vector fields, among them the W and Z, are not covered in curved spacetime, and curvature couplings and gravitons are not covered either.
+- Interactions are not treated: no gauge or Yukawa couplings, no quantised field with a potential, no quantised metric. So nothing is shown for the Standard Model; Corollaries D2 and D4 count free fields, without and with masses. Curvature couplings and gravitons are not covered.
+- No bound is derived for the mass term of the scalar field in Corollary D4.
 - For quantised fields we do not show that the factor 4πG/3 is the best one; for classical fields it is.
-- The energy inequality for massless fields is quoted from our earlier paper, and the one for massive scalar fields (Appendix A) uses two lemmas of it. The one for Dirac fields is quoted from another preprint of ours. These papers have not been peer reviewed. If the inequalities were wrong, the bounds would fall; the examples would remain.
+- The energy inequality for massless fields is quoted from our earlier paper, and the one for massive scalar fields (Appendix A) uses two lemmas of it. Those for Dirac fields and for massive vector fields are quoted from another preprint of ours. These papers have not been peer reviewed. If the inequalities were wrong, the bounds would fall; the examples would remain.
 - In the examples the metric and the state are fitted, and the other matter is what is left over. Their stability is not studied.
 
 ## Programs
 Plain Python 3.9 or newer without packages. Each program ends with the line `RESULT ALL CHECKS PASSED`, or with `RESULT CHECKS FAILED` and exit code 1. Lines with "control" are wrong numbers or formulas that have to be rejected. `./run_and_check.sh python3 bound_numbers.py` and `./run_and_check.sh python3 massive.py` check the last line.
 
-- `programs/bound_numbers.py`, less than a second. It recomputes the constants (exactly where they are rational), the sums over lattices, the expansion of the modes in the dust solution, the numbers in Theorems 6 and 9, the table, and the numbers of Corollary D2. No step of a proof rests on it.
+- `programs/bound_numbers.py`, less than a second. It recomputes the constants (exactly where they are rational), the sums over lattices, the expansion of the modes in the dust solution, the numbers in Theorems 6 and 9, the table, and the numbers of Corollaries D2 and D4. No step of a proof rests on it.
 - `programs/massive.py`, a few seconds, for Section 8 and Appendix A. It computes upper bounds for the functions Δ and l of Theorem 10 with upward rounding; the proof uses them. The rest are tests: the exact loss from curvature in de Sitter space and in the static universe R × S³ against the bounds, the bounce of Corollary 13, and the numbers in the text.
 
 ## Search for earlier work
-What was searched and read is said in Section 1.3 of the paper, and for Dirac fields in the preprint on them. GitHub was searched with four general phrases. MathOverflow, HAL, OSF and other preprint servers were not searched. No statement on priority is made.
+What was searched and read is said in Section 1.3 of the paper, and for Dirac fields and massive vector fields in the preprint on them. GitHub was searched with four general phrases. MathOverflow, HAL, OSF and other preprint servers were not searched. No statement on priority is made.
 
 ## Status
 Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.

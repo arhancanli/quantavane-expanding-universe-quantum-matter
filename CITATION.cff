@@ -7,7 +7,7 @@ authors:
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-25
-version: "3.0"
+version: "4.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-expanding-universe-quantum-matter"
 preferred-citation:
@@ -73,7 +73,7 @@ references:
     year: 2026
     url: "https://github.com/arhancanli/quantavane-semiclassical-singularities"
   - type: article
-    title: "A strong energy inequality for free Dirac fields of any mass"
+    title: "A strong energy inequality for free Dirac and vector fields of any mass"
     authors:
       - family-names: Canli
         given-names: Arhan
@@ -81,3 +81,12 @@ references:
     year: 2026
     version: "1.0"
     url: "https://github.com/arhancanli/quantavane-strong-energy-dirac"
+  - type: article
+    title: "A quantum weak energy inequality for spin-one fields in curved spacetime"
+    authors:
+      - family-names: Fewster
+        given-names: Christopher J.
+      - family-names: Pfenning
+        given-names: Michael J.
+    year: 2003
+    url: "https://arxiv.org/abs/gr-qc/0303106"
