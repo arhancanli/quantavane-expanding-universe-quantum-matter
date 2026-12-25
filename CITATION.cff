@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this paper or the program, please cite them as below. Singularity theorems from averaged energy conditions are due to C. J. Fewster and E.-A. Kontou, arXiv:1907.13604 and arXiv:2108.12668."
+title: "How fast can a nonsingular universe with quantum fields expand?"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-25
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-expanding-universe-quantum-matter"
+preferred-citation:
+  type: article
+  title: "How fast can a nonsingular universe with quantum fields expand?"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-expanding-universe-quantum-matter"
+references:
+  - type: article
+    title: "A new derivation of singularity theorems with weakened energy hypotheses"
+    authors:
+      - family-names: Fewster
+        given-names: Christopher J.
+      - family-names: Kontou
+        given-names: Eleni-Alexandra
+    year: 2020
+    url: "https://arxiv.org/abs/1907.13604"
+  - type: article
+    title: "A semiclassical singularity theorem"
+    authors:
+      - family-names: Fewster
+        given-names: Christopher J.
+      - family-names: Kontou
+        given-names: Eleni-Alexandra
+    year: 2022
+    url: "https://arxiv.org/abs/2108.12668"
+  - type: article
+    title: "Absolute quantum energy inequalities in curved spacetime"
+    authors:
+      - family-names: Fewster
+        given-names: Christopher J.
+      - family-names: Smith
+        given-names: Calvin J.
+    year: 2008
+    url: "https://arxiv.org/abs/gr-qc/0702056"
+  - type: article
+    title: "Casimir energy and a cosmological bounce"
+    authors:
+      - family-names: Herdeiro
+        given-names: Carlos A. R.
+      - family-names: Sampaio
+        given-names: Marco
+    year: 2006
+    url: "https://arxiv.org/abs/hep-th/0510052"
+  - type: article
+    title: "Uniform quantum energy inequalities and incompleteness from trapped surfaces in semiclassical gravity"
+    authors:
+      - family-names: Canli
+        given-names: Arhan
+    year: 2026
+    url: "https://github.com/arhancanli/quantavane-semiclassical-singularities"
