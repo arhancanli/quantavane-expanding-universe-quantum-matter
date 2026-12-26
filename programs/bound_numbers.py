@@ -1,11 +1,11 @@
 """Numbers of the paper "How fast can a nonsingular universe with quantum fields expand?"
 Plain Python, no packages. Parts: W window, P moving windows, E expansion of the modes, L lattices and lower bounds,
 F the two flat universes, C the closed universe, T the table, D free fields with the numbers of components of the Standard Model,
-M the same with masses, R the radiation universe.
+M the same with masses, U dust, R the radiation universe.
 A line "control" is a wrong number or formula that has to be rejected. No step of a proof rests on this program.
 """
 from fractions import Fraction as Fr
-from math import pi, sqrt, log, exp, sinh, cosh
+from math import pi, sqrt, log, exp, sinh, cosh, sin
 import sys
 bad = []
 def check(name, ok, text=''):
@@ -228,6 +228,43 @@ rm = (B0 * massive() * lP ** 2 / (.05 * .315 * H0 ** 2)) ** .25; Rm = rm / sqrt(
 hk = sqrt(.5 * .685 + .05 * .315); tm = arcoth(sqrt(.5) / hk) / (sqrt(.5) * hk) / H0 / c / yr
 check('M14', near(rm, 8.6e-4, .01) and near(Rm, 6.1e-3, .01) and near(TM, 62, .01) and near(tm, 4.3e10, .01), 'row 7: r = %.3g m, R_c = %.3g m, T = %.3g GeV, %.3g years' % (rm, Rm, TM, tm))
 control('M15', near(arcoth(1 / sqrt(.685 + .05 * .315)) / sqrt(.685 + .05 * .315) / H0 / c / yr, 4.3e10, .01), 'the length without the share of the mass term')
+
+# ---------- U: dust, Theorem D5 and Corollary D6 (Section 9) ----------
+def fall(rate2, two_beta, h2, n=4000):
+    # int_0^1 da / F(a)^(1/2), F = rate2 + two_beta (1/a - 1) - h2 (1 - a^2), with a = sin(p)^2, midpoint rule; infinite if F <= 0 somewhere
+    total = 0.
+    for i in range(n):
+        p = (i + .5) * pi / 2 / n; a = sin(p) ** 2; d = cos(p) ** 2
+        F = rate2 + two_beta * d / a - h2 * d * (1 + a)
+        if F <= 0: return float('inf')
+        total += 2 * sin(p) * cos(p) / sqrt(F)
+    return total * pi / 2 / n
+C0 = 3 * B0 / (4 * pi)
+check('U1', 3 * B0 <= 80.22 and C0 <= 6.39 and pi / 2 * sqrt(3 / (8 * pi)) <= .543, '3 B_0 = %.3f, 3 B_0/4 pi = %.4f, time at rest %.4f (G rho)^(-1/2)' % (3 * B0, C0, pi / 2 * sqrt(3 / (8 * pi))))
+check('U2', near(fall(0., 1., 0.), pi / 2, 1e-6) and all(fall(0., 2., x) <= pi / 2 / sqrt(2 - 2 * x) for x in (.1, .3, .5, .8)), 'time from rest, integral against the bound (pi/2)(2 beta - 2 h^2)^(-1/2)')
+check('U3', near(fall(1., 1e-9, .5), arcoth(sqrt(2.)) * sqrt(2.), 1e-3), 'for small density the time of Theorem 3')
+def follow(rate, beta, h2, loss):   # a'' = -beta/a^2 + h2 a (classical) against y'' = the same - loss(t); largest y - a before one of them is small
+    y = a = 1.; v = u = rate; dt = 1e-3; t = 0.; worst = -1.
+    while t < 1.5 and min(a, y) > .1:
+        v += dt * (-beta / y ** 2 + h2 * y - loss(t)); y += dt * v; u += dt * (-beta / a ** 2 + h2 * a); a += dt * u; t += dt
+        worst = max(worst, y - a)
+    return worst
+runs = [(rate, h2) for rate in (-1., 0., .8) for h2 in (.05, .5, 2.)]
+check('U4', all(follow(r0, .5, h2, lambda t: .3 * sin(3 * t) ** 2) <= 0 for r0, h2 in runs), 'comparison with the classical solution, nine starts, also with growing scale factor')
+control('U5', all(follow(r0, .5, h2, lambda t: -.3 * sin(3 * t) ** 2) <= 0 for r0, h2 in runs), 'the comparison with the wrong sign of the shear term')
+n4 = 1e18 * c * c / (hc * 1.602176634e-10)   # density 1e18 kg/m^3 in 1/m^4; hc is in GeV m
+rs = 1e-15
+for _ in range(60): rs = (C0 * one_plus_delta(rs) / (.1 * n4)) ** .25
+beta = 4 * pi / 3 * lP ** 2 * n4; T0 = pi / 2 / sqrt(2 * beta) / c; T1 = T0 / sqrt(.9); top = 3 * (.15 / rs ** 2 + .1 * beta) / (4 * pi * lP ** 2) / n4 * 1e18
+check('U6', near(rs, 2.6e-15, .02) and near(rs / sqrt(.15), 6.7e-15, .01) and near(T0, 6.6e-5, .01) and near(T1, 7.0e-5, .01) and near(top, 7e54, .05),
+      'dust of 1e18 kg/m^3 at rest: r = %.3g m, R_c = %.3g m, classical %.3g s, bound %.3g s, regular up to %.2g kg/m^3' % (rs, rs / sqrt(.15), T0, T1, top))
+def past(x): return fall(1., .315, .685 + x) / H0 / c / yr      # today, quantum term x H^2
+def radius(x): return window(H0 ** 2, x) / sqrt(.15)
+check('U7', near(past(0.), 1.38e10, .003) and near(past(.0315), 1.40e10, .003) and near(radius(.0315), 8.0e-4, .01), 'universe of today with dust: %.4g years, without quantum fields %.4g, R_c = %.3g m' % (past(.0315), past(0.), radius(.0315)))
+check('U8', past(1.05) < 1e11 and past(1.06) == float('inf') and radius(1.05) <= 3.4e-4, 'finite up to 1.05 H^2: %.3g years, R_c = %.3g m' % (past(1.05), radius(1.05)))
+control('U9', near(fall(1., 0., .685 + .0315) / H0 / c / yr, 1.40e10, .003), 'the same without the density of the dust')
+check('U10', near(q_fcc / 16, .080, .005) and near(pi * q_fcc / 12, .336, 1e-3) and C0 / (q_fcc / 16) <= 80 and near((C0 / (q_fcc / 16)) ** .25, 3., .01), 'Corollary D6: %.4f, %.4f, factor %.1f in the density, %.2f in r' % (q_fcc / 16, pi * q_fcc / 12, C0 / (q_fcc / 16), (C0 / (q_fcc / 16)) ** .25))
+control('U11', C0 / (q_cub / 16) <= 80, 'the cubic lattice in the place of the face-centred one')
 
 # ---------- R: radiation universe a^2 = t, x = 1/(2t), K = 9/t^2, window r = 0.1212 t, units (GN)^(1/2) = 1 ----------
 f = .1212

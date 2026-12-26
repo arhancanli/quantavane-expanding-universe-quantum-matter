@@ -6,8 +6,8 @@ authors:
     given-names: Arhan
     affiliation: Quantavane
     email: arhan@quantavane.com
-date-released: 2026-12-25
-version: "4.0"
+date-released: 2026-12-26
+version: "4.1"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-expanding-universe-quantum-matter"
 preferred-citation:
@@ -79,8 +79,35 @@ references:
         given-names: Arhan
         affiliation: Quantavane
     year: 2026
-    version: "1.0"
+    version: "3.0"
     url: "https://github.com/arhancanli/quantavane-strong-energy-dirac"
+  - type: article
+    title: "Relativistic cosmology. I"
+    authors:
+      - family-names: Raychaudhuri
+        given-names: Amalkumar
+    year: 1955
+    journal: "Physical Review"
+    volume: 98
+    start: 1123
+  - type: article
+    title: "Gravitational instability of cold matter"
+    authors:
+      - family-names: Bertschinger
+        given-names: Edmund
+      - family-names: Jain
+        given-names: Bhuvnesh
+    year: 1994
+    url: "https://arxiv.org/abs/astro-ph/9307033"
+  - type: article
+    title: "The 1965 Penrose singularity theorem"
+    authors:
+      - family-names: Senovilla
+        given-names: "José M. M."
+      - family-names: Garfinkle
+        given-names: David
+    year: 2015
+    url: "https://arxiv.org/abs/1410.5226"
   - type: article
     title: "A quantum weak energy inequality for spin-one fields in curved spacetime"
     authors:
